@@ -98,15 +98,169 @@ h2{margin:0 0 10px;font-size:24px}h3{margin:0 0 8px;font-size:19px;color:var(--s
 .oscrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
 footer{max-width:1280px;margin:auto;padding:0 12px 30px;color:var(--muted);font-size:14px}
 @media(max-height:500px) and (orientation:landscape){.kb{height:130px}.keybtn{min-height:70px}.drumbtn{min-height:56px}}
+
+/* ===== Chrome estilo original: menu, MIDI, bolinhas, ícones, painéis ===== */
+.landOnly{display:none!important}
+.ball,.navIcon{align-items:center;justify-content:center}
+.ball svg,.navIcon svg{display:block}
+.menuPanel{position:fixed;top:58px;left:10px;z-index:70;width:min(340px,92vw);background:linear-gradient(180deg,rgba(215,222,230,.97),rgba(159,176,189,.97));color:#10231a;border-radius:22px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.55);display:none}
+.menuPanel.open{display:block}
+.menuPanel>button{display:flex;width:100%;align-items:center;gap:12px;background:transparent;border:0;color:#10231a;font-size:19px;font-weight:600;text-align:left;padding:13px 12px;border-radius:14px;min-height:50px}
+.menuPanel>button:hover{background:rgba(255,255,255,.55)}
+.menuPanel hr{border:0;border-top:1px solid rgba(16,35,26,.22);margin:6px 10px}
+.menuSub{display:none;padding:2px 6px 8px}
+.menuSub.open{display:block}
+.menuSub button{margin:3px;background:rgba(6,33,23,.88);color:var(--silver);border-color:transparent;min-height:40px;padding:7px 12px}
+.menuSub button.on{background:linear-gradient(180deg,#2bf598,#0a9d5c);color:#032213}
+.cfgWrap{position:fixed;inset:0;z-index:70;display:none;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:10px}
+.cfgWrap.open{display:flex}
+.cfgCard{width:min(920px,100%);max-height:94dvh;overflow:auto;background:linear-gradient(180deg,#0d3a28,#04180f);border:2px solid var(--silver2);border-radius:22px;padding:14px 18px}
+.cfgHead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.cfgHead h2{flex:1;text-align:center;margin:0}
+.cfgClose{border-radius:999px;background:rgba(215,222,230,.14);color:var(--green);padding:8px 20px}
+.cfgCard h3{color:var(--silver2);margin:16px 0 4px;font-size:17px}
+.cfgRow{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid rgba(215,222,230,.14)}
+.cfgRow .nm{flex:0 0 118px;font-size:17px;font-weight:600}
+.cfgRow input[type=range]{flex:1}
+.cfgRow .val{flex:0 0 58px;text-align:right}
+.cfgRow .ico{flex:0 0 30px;color:var(--green);display:flex}
+.cfgRow .ico svg{width:24px;height:24px}
+.switch{position:relative;flex:0 0 auto;width:62px;height:36px;min-height:36px;border-radius:999px;border:0;padding:0;background:#3d5a4c;cursor:pointer}
+.switch i{position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:#fff;transition:left .15s}
+.switch[aria-checked="true"]{background:var(--green2)}
+.switch[aria-checked="true"] i{left:29px}
+.cfgNote{color:var(--muted);font-size:15px;line-height:1.45}
+.cfgLink{display:flex;width:100%;align-items:center;gap:12px;background:transparent;border:0;border-bottom:1px solid rgba(215,222,230,.14);border-radius:0;color:var(--text);font-size:18px;padding:12px 0;text-align:left}
+.cfgLink .sp{flex:1;color:var(--silver2);text-align:right}
+
+/* ===== PAISAGEM: barra única fina + telas lado a lado, sem rolagem ===== */
+@media (orientation:landscape){
+ html,body{height:100dvh;overflow:hidden}
+ body{padding-bottom:0}
+ .top{position:relative;padding:4px 10px}
+ .toprow{max-width:none;flex-wrap:nowrap;gap:6px;height:46px}
+ .tabs,.chip,#btnMetroTop,#btnPanic,footer{display:none!important}
+ .landOnly{display:flex!important}
+ .brand{position:absolute;left:50%;transform:translateX(-50%);font-size:22px;cursor:pointer;z-index:1}
+ .burger{background:transparent;border:0;color:var(--silver);font-size:27px;padding:2px 8px;min-height:44px;line-height:1}
+ .midiBtn{background:linear-gradient(180deg,#f4f8fb,#aebcc8);color:#10231a;border:2px solid var(--green);border-radius:10px;min-height:36px;height:36px;padding:2px 12px;font-size:15px;letter-spacing:.5px}
+ .balls{display:flex;gap:6px;align-items:center}
+ .ball{width:42px;height:42px;min-height:42px;border-radius:50%;padding:0;color:var(--silver);background:radial-gradient(circle at 35% 30%,#2c5c46,#0a2e20 70%);border:1px solid var(--silver2)}
+ .ball svg{width:22px;height:22px}
+ .ball.on{background:radial-gradient(circle at 35% 30%,#4dffab,#0a9d5c 72%);color:#032213;border-color:#d9ffe9;box-shadow:0 0 14px rgba(25,214,124,.65)}
+ .navIcons{display:flex;gap:2px;align-items:center;margin-left:auto}
+ .navIcon{background:transparent;border:0;color:var(--silver);padding:4px 6px;min-height:44px;border-radius:10px}
+ .navIcon svg{width:29px;height:29px}
+ .navIcon.on{color:var(--green)}
+ main{max-width:none;height:calc(100dvh - 55px);padding:6px 10px}
+ section.tab.active{height:100%;min-height:0}
+ h2{font-size:20px;margin-bottom:6px}
+ .card{margin-bottom:0;padding:10px 12px}
+ /* principal */
+ #tab-pads.active{display:flex;flex-direction:column}
+ .selbar{padding:2px 10px;margin-bottom:6px;border-radius:12px}
+ .selLines{display:flex;flex-direction:row;gap:16px;align-items:center}
+ .selLine{flex:1;min-width:0}
+ .selLine>span{font-size:16px}
+ .selLine select{font-size:17px;min-height:30px}
+ .selLine.kit>span,.selLine.kit select{font-size:15px}
+ .stopBtn{width:40px;height:40px;min-height:40px;font-size:16px}
+ .stage{flex:1;display:grid;grid-template-columns:35% 1fr;gap:14px;min-height:0}
+ .keys{grid-template-rows:repeat(4,1fr);gap:7px}
+ .keybtn{height:auto;min-height:0;font-size:clamp(18px,3vw,28px);border-radius:14px}
+ .maindrums{grid-template-rows:repeat(2,1fr);gap:8px;margin-top:0}
+ #mainDrums .drumbtn{height:100%;min-height:0}
+ .drumbtn .padname{font-size:clamp(14px,2vw,20px)}
+ #importModeBtn{display:none}
+ #padCard,#metroCard{display:none}
+ #padCard.open,#metroCard.open{display:block;position:fixed;top:60px;right:10px;width:min(600px,94vw);max-height:calc(100dvh - 72px);overflow:auto;z-index:56;border:2px solid var(--silver2);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+ #metroCard.open .controls{grid-template-columns:130px 1.2fr 1fr 1fr}
+ .bigbpm{font-size:44px}
+ /* drums: grade grande + controles à direita */
+ #tab-drums.active{display:grid;grid-template-columns:1fr 292px;gap:10px}
+ #tab-drums>.card{order:2;overflow:auto}
+ #drumGrid{order:1;grid-template-rows:repeat(2,1fr);max-width:none;margin:0;min-height:0}
+ #drumGrid .drumbtn{height:100%;min-height:0}
+ .editorWrap{align-items:stretch;justify-content:flex-end;padding:0}
+ .editorCard{width:min(372px,94vw);max-height:none;height:100dvh;border-radius:0;overflow:auto}
+ .editorCard .controls{grid-template-columns:1fr 1fr}
+ /* loops */
+ #tab-loops.active{display:flex;flex-direction:column;gap:8px}
+ #tab-loops .note{display:none}
+ #seq{flex:1;display:flex;flex-direction:column;min-height:0}
+ .seqrow{flex:1;margin-bottom:4px;min-height:0}
+ .step{height:100%;min-height:0}
+ /* palco: camadas em cima, teclado largo embaixo */
+ #tab-palco.active{display:flex;flex-direction:column;gap:8px}
+ #tab-palco>.card:first-child{order:2}
+ #tab-palco>.card:last-child{order:1;flex:1;overflow:auto;min-height:0}
+ #layers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+ .layer{margin:0;padding:8px}
+ .layer .controls{grid-template-columns:1fr 1fr;gap:2px 8px}
+ .kb{height:128px}
+ /* onda-3: colunas em cima, teclado embaixo */
+ #tab-synth.active{display:grid;grid-template-columns:1.65fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:8px}
+ #tab-synth>.card:nth-child(1){grid-column:1/-1;grid-row:2}
+ #tab-synth>.card:nth-child(2){grid-column:1;grid-row:1;overflow:auto;min-height:0}
+ #tab-synth>.card:nth-child(3){grid-column:2;grid-row:1;overflow:auto;min-height:0}
+ #kbSynth{height:92px!important}
+ #oscs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .oscrow{grid-template-columns:1fr 1fr;margin:0}
+ /* sets */
+ #tab-sets.active{display:grid;grid-template-columns:330px 1fr;gap:10px}
+ #tab-sets>.card{overflow:auto}
+ #setList{overflow:auto;min-height:0}
+ /* mixer: canais lado a lado, faders verticais */
+ #tab-mixer.active{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ #tab-mixer>.card{overflow:auto;min-height:0}
+ #tab-mixer>.card:first-child{grid-row:1/3}
+ #mixerRows{grid-template-columns:repeat(6,1fr);align-items:end;text-align:center}
+ #mixerRows label{text-align:center}
+ #mixerRows input[type=range]{writing-mode:vertical-lr;direction:rtl;height:min(240px,42dvh);width:42px;margin:auto}
+ /* configurações em duas colunas */
+ .cfgGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;align-items:start}
+}
+@media (orientation:landscape){
+ .navIcon.on{background:transparent;box-shadow:none;color:var(--green)}
+ #padCard.open,#metroCard.open{background:linear-gradient(180deg,#0d3a28,#04180f)}
+ #tab-palco>.card:last-child h3{display:none}
+ .layer label{font-size:12px}
+ .layer input[type=range]{height:22px}
+ .layer select{min-height:34px;font-size:14px;padding:2px 6px}
+ .oscrow label{font-size:13px}
+ .oscrow select{font-size:14px;padding:4px 2px;min-height:38px}
+ .oscrow input[type=range]{height:26px}
+ #tab-loops .card button{min-height:40px;padding:6px 12px}
+ #tab-loops input[type=range]{height:24px}
+}
+@media (orientation:landscape) and (max-width:960px){
+ .balls{gap:4px}
+ .ball{width:35px;height:35px;min-height:35px}
+ .ball svg{width:19px;height:19px}
+ .burger{font-size:23px;padding:2px 4px}
+ .midiBtn{padding:2px 8px;font-size:13px;height:32px;min-height:32px}
+ .brand{font-size:17px}
+ .navIcon{padding:4px 3px}
+ .navIcon svg{width:24px;height:24px}
+ .toprow{gap:4px}
+}
+@media (orientation:landscape) and (max-height:430px){
+ .kb{height:104px}
+}
+
 </style>
 </head>
 <body>
 <header class="top">
  <div class="toprow">
-  <div class="brand">RC87 <b>PADS</b></div>
+  <button class="burger landOnly" id="btnBurger" aria-label="Menu">☰</button>
+  <button class="midiBtn landOnly" id="btnMidiTop">MIDI</button>
+  <div class="balls landOnly" id="balls"><button class="ball" data-ball="metro" title="Metrônomo" aria-label="Metrônomo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3h6l3 18H6L9 3z"/><path d="M12 17L17 7"/><circle cx="17" cy="7" r="1.6" fill="currentColor"/></svg></button><button class="ball" data-ball="list" title="Set List" aria-label="Set List"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/></svg></button><button class="ball" data-ball="hash" title="Notação dos Tons" aria-label="Notação dos Tons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 3L8 21M16 3l-2 18M4 9h17M3 15h17"/></svg></button><button class="ball" data-ball="sliders" title="Pad Mix" aria-label="Pad Mix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg></button><button class="ball" data-ball="pulse" title="Pulse Pad" aria-label="Pulse Pad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l2.5-7 4 14 2.5-7H22"/></svg></button><button class="ball" data-ball="arp" title="Arpejador" aria-label="Arpejador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg></button><button class="ball" data-ball="seq" title="Sequenciador" aria-label="Sequenciador"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="19" cy="19" r="1.8"/></svg></button></div>
+  <div class="brand" id="brandHome" title="Tela principal">RC87 <b>PADS</b></div>
   <div class="chip">Tom <span id="chipKey">—</span></div>
   <div class="chip"><span id="chipBpm">72</span> BPM</div>
   <div class="sp"></div>
+  <div class="navIcons landOnly"><button class="navIcon" data-goto="drums" title="Drums" aria-label="Drums"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button class="navIcon" data-goto="sets" title="Sets" aria-label="Sets"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="5.4" height="5.4" rx="1.6" fill="#ff5d5d"/><rect x="10" y="3" width="5.4" height="5.4" rx="1.6" fill="#ffb84d"/><rect x="17" y="3" width="5.4" height="5.4" rx="1.6" fill="#ffe14d"/><rect x="3" y="10" width="5.4" height="5.4" rx="1.6" fill="#19d67c"/><rect x="10" y="10" width="5.4" height="5.4" rx="1.6" fill="#4dc3ff"/><rect x="17" y="10" width="5.4" height="5.4" rx="1.6" fill="#7a5cff"/><rect x="3" y="17" width="5.4" height="5.4" rx="1.6" fill="#4d7aff"/><rect x="10" y="17" width="5.4" height="5.4" rx="1.6" fill="#c44dff"/><rect x="17" y="17" width="5.4" height="5.4" rx="1.6" fill="#ff4da6"/></svg></button><button class="navIcon" data-goto="palco" title="Palco" aria-label="Palco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button class="navIcon" data-goto="synth" title="Onda-3" aria-label="Onda-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M7 5v8M12 5v8M17 5v8" stroke-width="3.4"/></svg></button><button class="navIcon" id="btnGear" title="Configurações" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></div>
   <button id="btnMetroTop">Metrônomo</button>
   <button id="btnPanic" class="danger">■ Parar tudo</button>
  </div>
@@ -125,11 +279,13 @@ footer{max-width:1280px;margin:auto;padding:0 12px 30px;color:var(--muted);font-
   </div>
   <button id="btnStopPad" class="stopBtn" aria-label="Parar pad" title="Parar pad">■</button>
  </div>
- <div class="grid keys" id="keyGrid"></div>
- <div class="grid maindrums" id="mainDrums"></div>
+ <div class="stage">
+  <div class="grid keys" id="keyGrid"></div>
+  <div class="grid maindrums" id="mainDrums"></div>
+ </div>
  <button id="importModeBtn">Importar som (WAV)</button>
  <input type="file" id="mainSampleFile" accept="audio/*,.wav" style="display:none">
- <div class="card"><div class="grid controls">
+ <div class="card" id="padCard"><div class="grid controls">
   <div><label>Modo</label><select id="padMode" style="width:100%"><option value="major">Maior</option><option value="minor">Menor</option></select></div>
   <div><label>Volume do pad <span class="val" id="vPadVol"></span></label><input type="range" id="padVol" min="0" max="100" value="75"></div>
   <div><label>Brilho <span class="val" id="vPadCut"></span></label><input type="range" id="padCut" min="0" max="100" value="55"></div>
@@ -296,6 +452,45 @@ footer{max-width:1280px;margin:auto;padding:0 12px 30px;color:var(--muted);font-
  </div>
 </section>
 </main>
+
+<div class="menuPanel" id="menuPanel" role="menu">
+ <button id="menuPads">✦&nbsp; Sons de Pads</button>
+ <div class="menuSub" id="menuPadsSub"></div>
+ <button id="menuKits">♪&nbsp; Drum Kits</button>
+ <div class="menuSub" id="menuKitsSub"></div>
+ <hr>
+ <button id="menuSample">≋&nbsp; Sample Drum...</button>
+ <hr>
+ <button id="menuSaveSet">＋&nbsp; Salvar novo Set...</button>
+</div>
+<div class="cfgWrap" id="cfgWrap" role="dialog" aria-modal="true" aria-labelledby="cfgTitle">
+ <div class="cfgCard">
+  <div class="cfgHead"><button class="cfgClose" id="cfgClose">Fechar</button><h2 id="cfgTitle">Configurações</h2><span style="width:86px"></span></div>
+  <div class="cfgGrid">
+   <div>
+    <h3>Áudio e MIDI</h3>
+    <button class="cfgLink" id="cfgMidi">Interface, saídas e MIDI<span class="sp">›</span></button>
+    <h3>Settings Pad</h3>
+    <div class="cfgRow"><span class="nm">Master</span><input type="range" id="cfgPadMaster" min="0" max="100"><span class="val" id="vCfgPadMaster"></span></div>
+    <div class="cfgRow"><span class="nm">Pan</span><input type="range" id="cfgPadPan" min="-50" max="50"><span class="val" id="vCfgPadPan"></span></div>
+    <div class="cfgRow"><span class="nm">Cutoff</span><input type="range" id="cfgPadCut" min="0" max="100"><span class="val" id="vCfgPadCut"></span></div>
+    <div class="cfgRow"><span class="nm">HPF</span><input type="range" id="cfgPadHpf" min="0" max="100"><span class="val" id="vCfgPadHpf"></span></div>
+    <div class="cfgRow"><span class="nm">Crossfade</span><input type="range" id="cfgPadXf" min="10" max="100"><span class="val" id="vCfgPadXf"></span></div>
+    <h3>Drum Pads</h3>
+    <div class="cfgRow"><span class="nm">Master</span><input type="range" id="cfgDrumMaster" min="0" max="100"><span class="val" id="vCfgDrumMaster"></span></div>
+    <div class="cfgRow"><span class="nm">Pan</span><input type="range" id="cfgDrumPan" min="-50" max="50"><span class="val" id="vCfgDrumPan"></span></div>
+   </div>
+   <div>
+    <h3>Atalhos da página inicial</h3>
+    <div id="cfgShortcuts"></div>
+    <p class="cfgNote">Escolha quais bolinhas aparecem na tela principal. Toque em uma delas para abrir seus controles flutuantes.</p>
+    <h3>Metrônomo</h3>
+    <button id="cfgMetroBtn" class="silver" style="width:100%;border-radius:999px">▶ Iniciar</button>
+   </div>
+  </div>
+ </div>
+</div>
+
 <footer>RC87 Pads · sons originais sintetizados no navegador · verde e prata</footer>
 
 <script>
@@ -325,6 +520,7 @@ var VARIANTS={
 };
 var KITS={
  kit1:{n:"Drum Kit 1",pitch:1,decay:1,bright:1,gain:1,rev:.12,d:"Kit base: equilibrado, pronto para tocar ao vivo."},
+ worship:{n:"Worship Drums",pitch:1,decay:1,bright:1,gain:1,rev:.18,d:"Kit de louvor: Kick, Snare, Hi-Hat, Hi-Hat Open, tons e Crash."},
  kit2:{n:"Drum Kit 2",pitch:.94,decay:1.28,bright:.78,gain:1.06,rev:.24,d:"Mais gordo e ambiente: peças cheias, reverb maior."},
  kit3:{n:"Drum Kit 3",pitch:1.07,decay:.72,bright:1.32,gain:1,rev:.07,d:"Seco e brilhante: ataque rápido, ideal para celebração."},
  kit808:{n:"808",pitch:.9,decay:1.45,bright:1.35,gain:1.1,rev:.05,d:"808 eletrônico: kick grave longo, clap e peças eletrônicas."},
@@ -332,6 +528,16 @@ var KITS={
  efx:{n:"EFX",pitch:1,decay:1.3,bright:1.2,gain:1,rev:.3,d:"Efeitos: reverse, sweeps e sub drop nas peças."}
 };
 function pieceName(id){return PIECES.filter(function(p){return p.id===id})[0].n}
+var KITNAMES={
+ kit1:["Kick 1","Clap 1","Wood 1","Tumb 1","Tom 1","Tom 2","Tom 3","Sub Kick"],
+ worship:["Kick","Snare","Hi-Hat","Hi-Hat Open","Tom 1","Tom 2","Tom 3","Crash"],
+ kit2:["Kick 2","Clap 2","Wood 2","Tumb 2","Tom 1","Tom 2","Tom 3","Sub Kick"],
+ kit3:["Kick Seco","Clap Seco","Wood Agudo","Tumb Aguda","Tom 1","Tom 2","Tom 3","Sub Kick"],
+ kit808:["808 Kick","808 Clap","808 Rim","808 Conga","808 Tom 1","808 Tom 2","808 Tom 3","808 Sub"],
+ cinematic:["Impact Kick","Impact Clap","Wood Hit","Tumb Hit","Tom 1","Tom 2","Tom 3","Sub Drop"],
+ efx:["Reverse Kick","Reverse Clap","Sweep Wood","Sweep Tumb","Tom FX 1","Tom FX 2","Tom FX 3","Sub Drop"]
+};
+function pieceNameFor(i){return (KITNAMES[S.kit]||KITNAMES.kit1)[i]}
 function defaultDrumPad(){return{variant:0,vol:85,pan:0,mute:false,solo:false,rev:12,pitch:0,decay:100,sampleName:""}}
 var LAYERDEFS=[
  {id:"piano",n:"Piano"},{id:"ep",n:"Piano elétrico"},{id:"organ",n:"Órgão"},{id:"strings",n:"Cordas"},
@@ -341,7 +547,7 @@ var S={
  key:-1,padTimbre:"atmosfera",padMode:"major",padVol:75,padCut:55,padRev:45,padXf:30,tune:440,
  bpm:72,sig:4,click:"click",metroVol:70,metroOn:false,
  kit:"kit1",swing:0,loopVol:80,loopOn:false,rec:false,
- octave:3,master:85,gainDb:0,
+ octave:3,master:85,gainDb:0,padPan:0,padHpf:0,drumPan:0,notation:"int",pulse:false,
  mix:{pads:85,drums:85,loops:85,inst:85,metro:85},
  drumPads:DRUMPADS.map(defaultDrumPad),
  layers:{},synth:null,arpOn:false,arpPat:"up",arpDiv:4,
@@ -415,7 +621,12 @@ function startPad(key){
  var out=AC.createGain();out.gain.value=0;
  var filt=AC.createBiquadFilter();filt.type="lowpass";
  filt.frequency.value=(250+Math.pow(S.padCut/100,2)*5200)*(tim.cut/900);filt.Q.value=.5;
- filt.connect(out);out.connect(buses.pads);
+ filt.connect(out);
+ var hpf=AC.createBiquadFilter();hpf.type="highpass";
+ hpf.frequency.value=20*Math.pow(60,S.padHpf/100);
+ var ppan=AC.createStereoPanner?AC.createStereoPanner():AC.createGain();
+ if(ppan.pan)ppan.pan.value=Math.max(-1,Math.min(1,S.padPan/50));
+ out.connect(hpf);hpf.connect(ppan);ppan.connect(buses.pads);
  var send=AC.createGain();send.gain.value=S.padRev/100*.8;out.connect(send);send.connect(revIn);
  /* Motor do código do usuário: base C3 130.81Hz, razões e amplitudes fixas */
  var base=130.8128*Math.pow(2,key/12)*(S.tune/440);
@@ -436,7 +647,7 @@ function startPad(key){
  var peak=S.padVol/100*.8;
  out.gain.setValueAtTime(0.0001,t);
  out.gain.exponentialRampToValueAtTime(Math.max(peak,.001),t+xf);
- padVoice={out:out,oscs:oscs,filt:filt,send:send,key:key};
+ padVoice={out:out,oscs:oscs,filt:filt,send:send,key:key,hpf:hpf,ppan:ppan};
  S.key=key;refreshKeyUI();
 }
 function stopPadVoice(fade){
@@ -457,7 +668,9 @@ function updatePadParams(){
  if(padVoice&&AC){var tim=TIMBRES[S.padTimbre];
   padVoice.out.gain.setTargetAtTime(Math.max(S.padVol/100*.8,.001),AC.currentTime,.1);
   padVoice.filt.frequency.setTargetAtTime((250+Math.pow(S.padCut/100,2)*5200)*(tim.cut/900),AC.currentTime,.1);
-  padVoice.send.gain.setTargetAtTime(S.padRev/100*.8,AC.currentTime,.1);}
+  padVoice.send.gain.setTargetAtTime(S.padRev/100*.8,AC.currentTime,.1);
+  if(padVoice.hpf)padVoice.hpf.frequency.setTargetAtTime(20*Math.pow(60,S.padHpf/100),AC.currentTime,.1);
+  if(padVoice.ppan&&padVoice.ppan.pan)padVoice.ppan.pan.setTargetAtTime(Math.max(-1,Math.min(1,S.padPan/50)),AC.currentTime,.1);}
  refreshKeyUI();
 }
 
@@ -482,7 +695,7 @@ function playDrum(type,vel,bus,t,padIdx){
  var vol=(cfg.vol/100)*kit.gain*vel;
  var out=AC.createGain();out.gain.value=vol;
  var dest=bus||buses.drums;
- if(AC.createStereoPanner){var pan=AC.createStereoPanner();pan.pan.value=Math.max(-1,Math.min(1,cfg.pan/50));out.connect(pan);pan.connect(dest)}
+ if(AC.createStereoPanner){var pan=AC.createStereoPanner();pan.pan.value=Math.max(-1,Math.min(1,(cfg.pan+S.drumPan)/50));out.connect(pan);pan.connect(dest)}
  else out.connect(dest);
  var send=AC.createGain();send.gain.value=(cfg.rev/100)*.9+kit.rev*.35;out.connect(send);send.connect(revIn);
  if(samples[padIdx]){
@@ -523,7 +736,7 @@ function playDrum(type,vel,bus,t,padIdx){
      env(gn,t,.001,g/4,dur*df);o.connect(hp);hp.connect(gn);gn.connect(out);
      o.start(t);o.stop(t+dur*df+.1)});
  }
- var is808=S.kit==="kit808",isCine=S.kit==="cinematic",isEfx=S.kit==="efx";
+ var is808=S.kit==="kit808",isCine=S.kit==="cinematic",isEfx=S.kit==="efx",isWorship=S.kit==="worship";
  /* Peças da tela principal, envelopes exp(-5t/duração) como no código do usuário */
  switch(type){
   case "kick1": /* tom 45+110*exp(-30t) Hz, 0.4s */
@@ -534,19 +747,22 @@ function playDrum(type,vel,bus,t,padIdx){
      tone("sine",kf[0],kf[1],kf[2],kf[3]);noise(.03,.22,"lowpass",900)}
    break;
   case "clap1": /* ruído agudo com repetições nos primeiros 30ms, 0.2s */
-   if(isEfx){swell(.45,.6,"bandpass",400,3000);clapBursts(.5,1400)}
+   if(isWorship){tone("triangle",196,150,.11,.55);noise(.16,.7,"bandpass",1900,.7);noise(.07,.45,"highpass",4200)}
+   else if(isEfx){swell(.45,.6,"bandpass",400,3000);clapBursts(.5,1400)}
    else if(isCine){clapBursts(.6,1100);noise(.55,.4,"bandpass",1200,.8)}
    else{var cf=[[1350,.22,.55],[1050,.34,.65],[1700,.14,.45]][v];
      clapBursts(cf[2],cf[0]);noise(cf[1],.38,"bandpass",cf[0],1.1)}
    break;
   case "wood1": /* bloco de madeira curto e agudo */
-   if(is808){tone("square",620,540,.06,.3);noise(.03,.25,"highpass",3000)}
+   if(isWorship){metal(.05,.5,6200);noise(.045,.3,"highpass",7800)}
+   else if(is808){tone("square",620,540,.06,.3);noise(.03,.25,"highpass",3000)}
    else if(isEfx){swell(.35,.4,"bandpass",600,4200);tone("sine",880,660,.08,.3)}
    else{var wf=[[880,.075,.55],[1180,.055,.45],[660,.11,.5]][v];
      tone("sine",wf[0],wf[0]*.82,wf[1],wf[2]);noise(.025,.18,"bandpass",wf[0]*2.2,2)}
    break;
   case "tumb1": /* conga média */
-   if(is808)tone("sine",210,120,.5,.8);
+   if(isWorship){metal(.42,.42,6200);noise(.38,.28,"highpass",7600)}
+   else if(is808)tone("sine",210,120,.5,.8);
    else if(isCine){tone("sine",165,85,.65,.9);noise(.25,.2,"lowpass",700)}
    else{var uf=[[225,165,.3,.75],[185,130,.42,.82],[265,205,.2,.65]][v];
      tone("sine",uf[0],uf[1],uf[2],uf[3]);noise(.04,.22,"bandpass",1800,1)}
@@ -561,7 +777,8 @@ function playDrum(type,vel,bus,t,padIdx){
    else tone("sine",base*tf[0],base*tf[0]*.58,dur*tf[1],tf[2]);
    break;
   case "subkick": /* grave longo ~35-45Hz */
-   if(isEfx){tone("sine",120,28,1.1,1)}
+   if(isWorship){metal(1.15,.55,4800);noise(1.05,.5,"highpass",5200);noise(.5,.3,"bandpass",3400,.6)}
+   else if(isEfx){tone("sine",120,28,1.1,1)}
    else{var sf2=[[.95,44,34,1],[1.4,40,30,1],[.5,48,38,.9]][v];
      tone("sine",sf2[1]*(is808?.9:1),sf2[2],sf2[0]*(is808?1.5:isCine?1.4:1),sf2[3]);
      noise(.04,.15,"lowpass",500)}
@@ -577,10 +794,11 @@ function hitDrumPad(padIdx,vel){
 
 /* ---------- DRUM PADS: grade 4x2 + editor por pad ---------- */
 var edPad=-1,importMode=false,importSlot=-1;
-function padLabel(i){return (i+1)+" · "+pieceName(DRUMPADS[i])}
+function padLabel(i){return (i+1)+" · "+pieceNameFor(i)}
 function updatePadLabels(){
  document.querySelectorAll(".drumbtn").forEach(function(btn){
    var i=+btn.dataset.pad,cfg=S.drumPads[i],varEl=btn.querySelector(".padvar");
+   btn.querySelector(".padname").textContent=pieceNameFor(i);
    var txt=samples[i]?("sample: "+(cfg.sampleName||"meu")):VARIANTS[DRUMPADS[i]][cfg.variant||0];
    if(cfg.mute)txt+=" · MUDO";else if(cfg.solo)txt+=" · SOLO";
    varEl.textContent=txt;
@@ -597,7 +815,9 @@ function syncKitUI(){
  $("kit").value=S.kit;$("kitMain").value=S.kit;
  $("kitDesc").textContent=KITS[S.kit].d;
 }
-function setKit(k){S.kit=k;syncKitUI();hitDrumPad(0,.9);flashPad(0)}
+function setKit(k){S.kit=k;syncKitUI();updatePadLabels();renderSeq();
+ var sp=$("sampleStart");if(sp)Array.prototype.forEach.call(sp.options,function(o,i){o.textContent=padLabel(i)});
+ hitDrumPad(0,.9);flashPad(0)}
 function buildDrumGrid(el,withEdit){
  el.innerHTML="";
  DRUMPADS.forEach(function(type,i){
@@ -782,6 +1002,8 @@ function setMetro(on){
  if(on){beatIdx=0;nextMetro=AC.currentTime+.06}
  $("btnMetro").textContent=on?"■ Desligar metrônomo":"▶ Ligar metrônomo";
  $("btnMetro").classList.toggle("on",on);$("btnMetroTop").classList.toggle("on",on);
+ var mb=document.querySelector('[data-ball="metro"]');if(mb)mb.classList.toggle("on",on);
+ var cb=$("cfgMetroBtn");if(cb)cb.textContent=on?"■ Parar":"▶ Iniciar";
  if(!on)drawBeats(-1);
 }
 function setLoop(on){
@@ -910,12 +1132,117 @@ function rebuildKeyboards(){
 
 /* ---------- UI: construção ---------- */
 function sliderVal(id,label,fmt){var e=$(id);var show=function(){$(label).textContent=fmt(+e.value)};e.addEventListener("input",show);show();return e}
+
+/* ---------- CHROME: menu, bolinhas, ícones, configurações ---------- */
+function showTab(name){var b=document.querySelector('#tabs button[data-tab="'+name+'"]');if(b)b.click()}
+function buildChrome(){
+ var menu=$("menuPanel"),cfg=$("cfgWrap");
+ function closeMenu(){menu.classList.remove("open")}
+ function refreshMenuMarks(){
+   document.querySelectorAll("#menuPadsSub button").forEach(function(b){b.classList.toggle("on",b.dataset.v===S.padTimbre)});
+   document.querySelectorAll("#menuKitsSub button").forEach(function(b){b.classList.toggle("on",b.dataset.v===S.kit)});
+ }
+ Object.keys(TIMBRES).forEach(function(k){var b=document.createElement("button");
+   b.textContent=TIMBRES[k].n;b.dataset.v=k;
+   b.onclick=function(){S.padTimbre=k;$("padTimbre").value=k;if(padVoice)startPad(S.key);closeMenu()};
+   $("menuPadsSub").appendChild(b)});
+ Object.keys(KITS).forEach(function(k){var b=document.createElement("button");
+   b.textContent=KITS[k].n;b.dataset.v=k;
+   b.onclick=function(){setKit(k);closeMenu()};
+   $("menuKitsSub").appendChild(b)});
+ $("btnBurger").onclick=function(e){e.stopPropagation();refreshMenuMarks();menu.classList.toggle("open")};
+ $("menuPads").onclick=function(){$("menuPadsSub").classList.toggle("open");$("menuKitsSub").classList.remove("open")};
+ $("menuKits").onclick=function(){$("menuKitsSub").classList.toggle("open");$("menuPadsSub").classList.remove("open")};
+ $("menuSample").onclick=function(){closeMenu();showTab("pads");setImportMode(true)};
+ $("menuSaveSet").onclick=function(){closeMenu();saveSet();showTab("sets")};
+ document.addEventListener("pointerdown",function(e){
+   if(menu.classList.contains("open")&&!menu.contains(e.target)&&e.target.id!=="btnBurger")closeMenu();
+ });
+ $("brandHome").onclick=function(){showTab("pads")};
+ $("btnMidiTop").onclick=function(){showTab("mixer");connectMidi()};
+ document.querySelectorAll(".navIcon[data-goto]").forEach(function(b){
+   b.onclick=function(){showTab(b.dataset.goto)}});
+ /* bolinhas de atalho */
+ function toggleFloat(id,ball){
+   var el=$(id),open=el.classList.contains("open");
+   $("padCard").classList.remove("open");$("metroCard").classList.remove("open");
+   document.querySelectorAll('[data-ball="sliders"]').forEach(function(x){x.classList.remove("on")});
+   if(!open){el.classList.add("open");if(ball)ball.classList.add("on")}
+ }
+ document.querySelectorAll(".ball").forEach(function(b){
+   b.onclick=function(){
+     var k=b.dataset.ball;
+     if(k==="metro"){showTab("pads");toggleFloat("metroCard",null);b.classList.toggle("on",S.metroOn)}
+     else if(k==="list")showTab("sets");
+     else if(k==="seq")showTab("loops");
+     else if(k==="arp")showTab("synth");
+     else if(k==="sliders"){showTab("pads");toggleFloat("padCard",b)}
+     else if(k==="hash"){
+       S.notation=S.notation==="int"?"pt":"int";
+       document.querySelectorAll(".keybtn").forEach(function(kb,i){
+         kb.textContent=S.notation==="pt"?KEYPT[KEYS[i]]:KEYS[i]});
+       b.classList.toggle("on",S.notation==="pt");
+     }
+     else if(k==="pulse"){S.pulse=!S.pulse;b.classList.toggle("on",S.pulse);
+       if(!S.pulse)updatePadParams()}
+   };
+ });
+ setInterval(function(){
+   if(S.pulse&&padVoice&&AC){
+     var base=Math.max(S.padVol/100*.8,.001);
+     padVoice.out.gain.setTargetAtTime(base*(.72+.28*Math.sin(performance.now()/1000*Math.PI*S.bpm/60)),AC.currentTime,.03);
+   }
+ },50);
+ /* configurações */
+ var SHORTCUTS=[["metro","Metrônomo"],["list","Set List"],["hash","Notação dos Tons"],
+   ["sliders","Pad Mix"],["pulse","Pulse Pad"],["arp","Arpejador"],["seq","Sequenciador"]];
+ SHORTCUTS.forEach(function(sc){
+   var row=document.createElement("div");row.className="cfgRow";
+   var ball=document.querySelector('[data-ball="'+sc[0]+'"]');
+   row.innerHTML='<span class="ico">'+(ball?ball.innerHTML:"")+'</span><span class="nm" style="flex:1">'+sc[1]+'</span>';
+   var sw=document.createElement("button");sw.className="switch";sw.innerHTML="<i></i>";
+   sw.setAttribute("role","switch");sw.setAttribute("aria-checked","true");
+   sw.setAttribute("aria-label",sc[1]);
+   sw.onclick=function(){
+     var on=sw.getAttribute("aria-checked")!=="true";
+     sw.setAttribute("aria-checked",on?"true":"false");
+     if(ball)ball.style.display=on?"":"none";
+   };
+   row.appendChild(sw);$("cfgShortcuts").appendChild(row);
+ });
+ function panLabel(v){return v===0?"centro":(v<0?"E "+(-v*2)+"%":"D "+(v*2)+"%")}
+ function syncCfg(){
+   $("cfgPadMaster").value=S.padVol;$("vCfgPadMaster").textContent=S.padVol+"%";
+   $("cfgPadPan").value=S.padPan;$("vCfgPadPan").textContent=panLabel(S.padPan);
+   $("cfgPadCut").value=S.padCut;$("vCfgPadCut").textContent=S.padCut+"%";
+   $("cfgPadHpf").value=S.padHpf;
+   $("vCfgPadHpf").textContent=Math.round(20*Math.pow(60,S.padHpf/100))+" Hz";
+   $("cfgPadXf").value=S.padXf;$("vCfgPadXf").textContent=(S.padXf/10).toFixed(1)+"s";
+   $("cfgDrumMaster").value=S.mix.drums;$("vCfgDrumMaster").textContent=S.mix.drums+"%";
+   $("cfgDrumPan").value=S.drumPan;$("vCfgDrumPan").textContent=panLabel(S.drumPan);
+ }
+ function bindCfg(id,fn){$(id).addEventListener("input",function(){fn(+this.value);syncCfg()})}
+ bindCfg("cfgPadMaster",function(v){S.padVol=v;$("padVol").value=v;$("padVol").dispatchEvent(new Event("input"))});
+ bindCfg("cfgPadCut",function(v){S.padCut=v;$("padCut").value=v;$("padCut").dispatchEvent(new Event("input"))});
+ bindCfg("cfgPadXf",function(v){S.padXf=v;$("padXf").value=v;$("padXf").dispatchEvent(new Event("input"))});
+ bindCfg("cfgPadPan",function(v){S.padPan=v;updatePadParams()});
+ bindCfg("cfgPadHpf",function(v){S.padHpf=v;updatePadParams()});
+ bindCfg("cfgDrumMaster",function(v){S.mix.drums=v;applyMix();syncMixer()});
+ bindCfg("cfgDrumPan",function(v){S.drumPan=v});
+ $("btnGear").onclick=function(){syncCfg();cfg.classList.add("open")};
+ $("cfgClose").onclick=function(){cfg.classList.remove("open")};
+ cfg.addEventListener("pointerdown",function(e){if(e.target===cfg)cfg.classList.remove("open")});
+ $("cfgMidi").onclick=function(){cfg.classList.remove("open");showTab("mixer")};
+ $("cfgMetroBtn").onclick=function(){setMetro(!S.metroOn)};
+}
+
 function buildUI(){
  // abas
  $("tabs").addEventListener("click",function(e){
    var b=e.target.closest("button[data-tab]");if(!b)return;
    document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
    document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("active",s.id==="tab-"+b.dataset.tab)});
+   document.querySelectorAll(".navIcon[data-goto]").forEach(function(x){x.classList.toggle("on",x.dataset.goto===b.dataset.tab)});
  });
  // tons
  var kg=$("keyGrid");
@@ -1005,6 +1332,7 @@ function buildUI(){
    }).catch(function(){btn.textContent="Não consegui manter a tela acordada"})};
  $("btnReset").onclick=function(){location.reload()};
  buildMidiUI();
+ buildChrome();
  setInterval(drawMeters,120);
 }
 function renderSeq(){
@@ -1012,7 +1340,7 @@ function renderSeq(){
  LOOPROWS.forEach(function(r){
    var row=document.createElement("div");row.className="seqrow";
    var nm=document.createElement("div");nm.className="nm";
-   nm.textContent=PIECES.filter(function(p){return p.id===r})[0].n;row.appendChild(nm);
+   nm.textContent=pieceNameFor(LOOPROWS.indexOf(r));row.appendChild(nm);
    for(var i=0;i<16;i++){(function(step){
      var b=document.createElement("button");
      b.className="step"+(step%4===0?" beat":"")+(S.pattern[r][step]?" on":"");
