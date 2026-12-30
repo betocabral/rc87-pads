@@ -248,6 +248,57 @@ footer{max-width:1280px;margin:auto;padding:0 12px 30px;color:var(--muted);font-
  .kb{height:104px}
 }
 
+/* ===== PAISAGEM: rolagem vertical livre, igual à vertical =====
+   Mantém o layout lado a lado, mas com altura natural do conteúdo:
+   nada de altura travada em 100dvh nem overflow escondido na página. */
+@media (orientation:landscape){
+ html{height:auto;overflow-y:auto;overflow-x:clip}
+ body{height:auto;min-height:100dvh;overflow:visible;overflow-x:clip;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+ .top{position:sticky;top:0;z-index:30}
+ main{height:auto;min-height:0;padding:8px 10px 48px}
+ section.tab.active{height:auto;min-height:0}
+ /* gesto de rolar pode começar sobre pads, teclas e controles */
+ main,.card,button,select,input,label,.keybtn,.drumbtn,.kb,.wkey,.bkey,.step,.setitem{touch-action:pan-y}
+ #mixerRows input[type=range]{touch-action:none} /* fader vertical: arrastar mexe no volume */
+ /* principal: tons à esquerda, drums à direita, altura natural */
+ .stage{flex:none;align-items:stretch}
+ .keys{grid-template-rows:repeat(4,96px)}
+ .keybtn{height:96px;min-height:88px}
+ .maindrums{grid-template-rows:repeat(2,1fr)}
+ #mainDrums .drumbtn{height:100%;min-height:150px}
+ /* painéis flutuantes rolam por dentro e não travam a página */
+ #padCard.open,#metroCard.open{max-height:calc(100dvh - 72px);overflow-y:auto;touch-action:pan-y}
+ .menuPanel{max-height:calc(100dvh - 68px);overflow-y:auto;touch-action:pan-y}
+ .cfgCard{max-height:94dvh;overflow-y:auto;touch-action:pan-y}
+ .editorCard{height:auto;max-height:100dvh;overflow-y:auto;touch-action:pan-y}
+ /* drums */
+ #tab-drums.active{align-items:start}
+ #tab-drums>.card{overflow:visible}
+ #drumGrid{grid-template-rows:repeat(2,168px);min-height:0}
+ #drumGrid .drumbtn{height:100%;min-height:150px}
+ /* loops */
+ #seq{flex:none;min-height:0}
+ .seqrow{flex:none;min-height:46px}
+ .step{height:46px;min-height:44px}
+ /* palco */
+ #tab-palco>.card:last-child{flex:none;overflow:visible;min-height:0}
+ .kb{height:150px}
+ /* onda-3 */
+ #tab-synth.active{grid-template-rows:auto auto;align-items:start}
+ #tab-synth>.card:nth-child(2),#tab-synth>.card:nth-child(3){overflow:visible;min-height:0}
+ #kbSynth{height:120px!important}
+ /* sets */
+ #tab-sets.active{align-items:start}
+ #tab-sets>.card{overflow:visible;min-height:340px}
+ #setList{overflow:visible;min-height:340px}
+ .setitem{min-height:104px}
+ /* mixer */
+ #tab-mixer.active{grid-template-rows:auto auto;align-items:start}
+ #tab-mixer>.card{overflow:visible;min-height:0}
+ #mixerRows input[type=range]{height:220px}
+}
+
 </style>
 </head>
 <body>
